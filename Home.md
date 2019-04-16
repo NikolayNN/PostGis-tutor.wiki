@@ -23,3 +23,17 @@ SELECT
 FROM sf_selected_railways 
 WHERE id = 1;
 ```
+
+Get count of point of lineString
+```
+SELECT 
+  id,
+  ST_Npoints(course) 
+FROM sf_selected_railways 
+ORDER BY 2 DESC;
+```
+
+GET lineStrings where points > 100
+```
+SELECT count(*) FROM sf_bicycle_routes WHERE ST_Npoints(course)> 100
+```
