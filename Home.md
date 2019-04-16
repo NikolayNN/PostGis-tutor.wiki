@@ -14,3 +14,12 @@ WHERE coordinates = ST_GeomFromText(
 
 //4326 it is SRID
 ```
+
+Get start or/and end point from lineString
+```
+SELECT 
+  ST_AsText(ST_StartPoint(course)), 
+  ST_AsText(ST_EndPoint(course)) 
+FROM sf_selected_railways 
+WHERE id = 1;
+```
