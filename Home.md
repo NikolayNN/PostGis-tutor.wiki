@@ -54,3 +54,8 @@ WHERE id = 1
 
 // 26910 it is SRID
 ```
+Get Routes where start and end point are equals
+```
+SELECT Count(*) FROM sf_bicycle_routes 
+WHERE ST_StartPoint(course) = ST_EndPoint(course)
+```
