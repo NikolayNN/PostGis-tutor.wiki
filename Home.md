@@ -59,12 +59,21 @@ Get Routes where start and end point are equals
 SELECT Count(*) FROM sf_bicycle_routes 
 WHERE ST_StartPoint(course) = ST_EndPoint(course)
 ```
-Calculate perimeter of polygon
+Calculate perimeter of a polygon
 ```
 SELECT 
   ST_Perimeter(
     ST_Transform(
       boundaries,26910))
 FROM sf_hotels 
+WHERE id = 1;
+```
+
+Calculate area of a polygon
+```
+SELECT 
+  ST_Area(
+    ST_Transform(boundaries,26910))
+FROM sf_hotels
 WHERE id = 1;
 ```
