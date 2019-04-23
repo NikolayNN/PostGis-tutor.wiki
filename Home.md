@@ -77,3 +77,22 @@ SELECT
 FROM sf_hotels
 WHERE id = 1;
 ```
+Проверить вхождение геозон в геозону ST_Equals(a,b)
+```
+SELECT * 
+FROM  sf_planning_districts d
+JOIN sf_sights s
+ON ST_EQUALS(d.boundaries, s.coordinates)
+```
+
+Convert lineString(or any shape) from ABC to BCA
+```
+st_reverse(boundaries)
+```
+Проверить что формы пересекаются (но не входит одна в одну) ST_Overlaps()
+```
+SELECT *
+FROM sf_selected_railways s1
+JOIN sf_selected_railways s2
+ON ST_Overlaps(s1.course, s2.course)
+```
