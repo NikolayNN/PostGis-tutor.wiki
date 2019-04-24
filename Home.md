@@ -96,3 +96,7 @@ FROM sf_selected_railways s1
 JOIN sf_selected_railways s2
 ON ST_Overlaps(s1.course, s2.course)
 ```
+Проверить, что одна форма входит полностью в другую
+```
+ST_Within(geometryA, geometryB)
+```
