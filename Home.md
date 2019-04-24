@@ -107,3 +107,13 @@ WHERE r.rating > 4
 
 Проверить что форма geometryA содержит форму geometryB ST_Contains(geometryA, geometryB)
 Тоже самое что и ST_Within(geometryB, geometryA)
+```
+SELECT
+  sfn.name
+FROM sf_planning_districts sfn
+JOIN sf_hotels sfh
+ON ST_Contains(
+  sfn.boundaries,
+  sfh.boundaries)
+WHERE sfh.name = 'Nebula Hotel'
+```
