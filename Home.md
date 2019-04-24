@@ -96,7 +96,7 @@ FROM sf_selected_railways s1
 JOIN sf_selected_railways s2
 ON ST_Overlaps(s1.course, s2.course)
 ```
-Проверить, что одна форма geometryA полностью входит в geometryB ST_Within(geometryA, geometryB)
+Проверить, что форма geometryA полностью входит в geometryB ST_Within(geometryA, geometryB)
 ```
 SELECT count(*)
 FROM sf_planning_districts pd
@@ -104,3 +104,6 @@ JOIN sf_restaurants r
 ON pd.name = 'Northeast' and ST_WITHIN(r.coordinates, pd.boundaries)
 WHERE r.rating > 4
 ```
+
+Проверить что форма geometryA содержит форму geometryB ST_Contains(geometryA, geometryB)
+Тоже самое что и ST_Within(geometryB, geometryA)
