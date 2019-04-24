@@ -117,3 +117,14 @@ ON ST_Contains(
   sfh.boundaries)
 WHERE sfh.name = 'Nebula Hotel'
 ```
+This function checks whether two geometries touch each other at their boundaries ST_Touches(geometryA, geometryB)
+```
+SELECT 
+  *
+FROM sf_bicycle_routes s1
+JOIN sf_bicycle_routes s2
+ON ST_Touches(s1.course, s2.course)
+
+The query above will find all the bicycle routes that connect to the another bicycle route at one point.
+```
+
