@@ -136,3 +136,21 @@ ON d1.name = 'Downtown' and ST_TOUCHES(d1.boundaries, d2.boundaries)
 Найти район по соседству
 ```
 
+Найти любые пересечения или вхождения A в B ST_Intersects(geometryA, geometryB) 
+эта функция включает в себя три ST_TOUCHES(), ST_Within, ST_Contains()
+
+```
+SELECT 
+  COUNT(*) 
+FROM sf_planning_districts spd
+JOIN sf_bicycle_routes sbr
+ON ST_Intersects(
+    spd.boundaries,
+    sbr.course)
+WHERE spd.name = 'Northeast'
+
+This query will return the number of bicycle 
+routes that are completely or partially inside 
+the Northeast district.
+```
+
