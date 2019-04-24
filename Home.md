@@ -125,6 +125,14 @@ FROM sf_bicycle_routes s1
 JOIN sf_bicycle_routes s2
 ON ST_Touches(s1.course, s2.course)
 
-The query above will find all the bicycle routes that connect to the another bicycle route at one point.
+The query above will find all the bicycle routes that connect to 
+the another bicycle route at one point.
+
+SELECT distinct d2.name
+FROM sf_planning_districts d1
+JOIN sf_planning_districts d2
+ON d1.name = 'Downtown' and ST_TOUCHES(d1.boundaries, d2.boundaries)
+
+Найти район по соседству
 ```
 
