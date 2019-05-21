@@ -168,4 +168,11 @@ ON  ST_Distance(
       ST_Transform(sa.coordinates, 26910)) < 5000
 WHERE sep.id = 1
 ```
-
+ST_DWithin тоже что и ST_distance только дополнительно принимает растояние и возвращает true либо false
+```
+ST_DWithin(
+    ST_Transform(
+      sep.coordinates, 26910),
+    ST_Transform(
+      sa.coordinates, 26910),5000)
+```
