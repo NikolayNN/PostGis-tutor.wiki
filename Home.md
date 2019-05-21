@@ -154,3 +154,18 @@ routes that are completely or partially inside
 the Northeast district.
 ```
 
+It returns the smallest distance between two geometries.
+```
+SELECT
+  ST_Distance(
+    ST_Transform(sep.coordinates, 26910),
+    ST_Transform(sa.coordinates, 26910)
+)
+FROM sf_atms sa
+JOIN sf_restaurants sep
+ON  ST_Distance(
+      ST_Transform(sep.coordinates, 26910),
+      ST_Transform(sa.coordinates, 26910)) < 5000
+WHERE sep.id = 1
+```
+
