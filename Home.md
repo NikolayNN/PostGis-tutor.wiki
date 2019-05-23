@@ -176,3 +176,20 @@ ST_DWithin(
     ST_Transform(
       sa.coordinates, 26910),5000)
 ```
+
+For restaurants with rating above 4.0, show the food_type, name, rating and distance (in meters - name the column distance) from Snooze Resort (id = 208). Show only those restaurants that are less than 10 kilometers away. Order the results by distance in ascending order.
+
+```
+SELECT r.food_type, r.name, r.rating, 
+	ST_Distance(
+    	ST_Transform(r.coordinates, 26910),
+  		ST_Transform(h.boundaries, 26910)
+    ) as distance
+FROM sf_restaurants r
+JOIN sf_hotels h
+ON ST_DWithin(
+	ST_Transform(r.coordinates, 26910),
+  	ST_Transform(h.boundaries, 26910), 10000
+) and  h.id = 208 and r.rating > 4
+order by distance asc
+```
