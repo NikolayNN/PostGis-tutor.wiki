@@ -3,6 +3,14 @@ coordinates to human string:
 select st_astext(coordinates) from sf_atms 
 ```
 
+get X or Y from point ST_Y, ST_X
+```
+SELECT ST_AsText(coordinates),
+ST_Y(coordinates),
+ST_X(coordinates)
+FROM sf_tram_stops
+WHERE transfer_possible = TRUE;
+```
 Find the Point
 ```
 SELECT
